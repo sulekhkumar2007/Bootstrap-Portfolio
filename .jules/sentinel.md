@@ -1,0 +1,4 @@
+## 2024-06-23 - Subresource Integrity (SRI) missing from CDN links
+**Vulnerability:** External CDNs for critical assets (like Bootstrap CSS and JS) were included without `integrity` and `crossorigin="anonymous"` attributes. If the CDN is compromised, malicious code could be injected and executed on our clients' browsers (a Supply Chain Attack).
+**Learning:** Third-party assets are often assumed to be trustworthy, but attackers frequently target CDNs to distribute malware to a massive audience. Always assume external sources are untrusted.
+**Prevention:** Include Subresource Integrity (SRI) hash values for all externally hosted scripts and stylesheets. This ensures the browser only executes the code if it perfectly matches the known, safe cryptographic hash.
