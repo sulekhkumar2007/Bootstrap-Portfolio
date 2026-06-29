@@ -1,0 +1,4 @@
+## 2024-11-20 - Subresource Integrity (SRI) on External Assets
+**Vulnerability:** CDN-hosted JavaScript and CSS assets were missing Subresource Integrity (SRI) checks.
+**Learning:** In a completely static HTML portfolio, all functionality relies on third-party CDNs. Without SRI, if the CDN is compromised, malicious code could be injected and run on our site, making the application vulnerable to XSS and supply chain attacks.
+**Prevention:** Always generate and include the `integrity` hash and `crossorigin="anonymous"` attributes for any `<link>` or `<script>` tags that fetch resources from third-party networks.
